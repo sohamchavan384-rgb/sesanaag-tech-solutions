@@ -74,11 +74,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrains.variable} font-sans antialiased selection:bg-emerald-500/30`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-        >
+        <ThemeProvider>
           <main className="flex min-h-screen flex-col bg-[#F3F4F6] text-gray-900 transition-colors duration-300 dark:bg-[#0A0A0A] dark:text-[#F3F4F6]">
             {children}
           </main>

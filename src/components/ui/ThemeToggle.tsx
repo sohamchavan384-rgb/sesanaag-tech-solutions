@@ -29,7 +29,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-      aria-pressed={!isDark}
+      aria-pressed={isDark}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
       className={`
         group flex h-10 w-10 items-center justify-center
