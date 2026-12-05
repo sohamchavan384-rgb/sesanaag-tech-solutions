@@ -17,8 +17,6 @@ import {
   Cpu,
   LockKeyhole,
   Network,
-  Sparkles,
-  Layers,
 } from "lucide-react";
 
 import ShinyText from "@/components/ui/ShinyText";
@@ -122,7 +120,6 @@ export default function Hero() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#030604] text-white">
-
       {/* ================= HERO ================= */}
 
       <section
@@ -137,23 +134,22 @@ export default function Hero() {
           playsInline
           preload="metadata"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+          className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4"
         />
 
-        {/* Background effects */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/95 via-[#031009]/85 to-[#030604]/95" />
+        {/* Background atmosphere */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/95 via-[#031009]/80 to-[#030604]/95" />
         <div className="matrix-grid pointer-events-none absolute inset-0 opacity-25" />
 
         <div className="pointer-events-none absolute -right-40 top-40 h-[500px] w-[500px] rounded-full bg-[#00ff41]/10 blur-[150px]" />
         <div className="pointer-events-none absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-emerald-500/10 blur-[140px]" />
 
         <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 sm:px-8">
-
           {/* HEADER */}
-          <nav className="relative z-50 flex items-center justify-between border-b border-white/10 py-5">
 
-            {/* Brand and actual logo */}
+          <nav className="glass-nav relative z-50 mt-5 flex items-center justify-between px-4 py-3 sm:px-6">
+            {/* Brand */}
             <a
               href="#home"
               className="flex items-center gap-3"
@@ -184,7 +180,7 @@ export default function Hero() {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="text-sm font-medium text-white/60 transition-colors duration-200 hover:text-[#00ff41]"
+                  className="text-sm font-medium text-white/65 transition-colors duration-200 hover:text-[#00ff41]"
                 >
                   {item.label}
                 </a>
@@ -192,7 +188,7 @@ export default function Hero() {
 
               <a
                 href="#contact"
-                className="flex items-center gap-2 rounded-full border border-[#00ff41]/50 px-5 py-2.5 text-sm font-semibold text-[#00ff41] transition-all hover:bg-[#00ff41] hover:text-black"
+                className="glass-button flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[#00ff41]"
               >
                 Let's Talk
                 <ArrowUpRight className="h-4 w-4" />
@@ -208,7 +204,7 @@ export default function Hero() {
                 aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
                 aria-expanded={isMenuOpen}
                 onClick={() => setIsMenuOpen((open) => !open)}
-                className="rounded-full border border-white/15 bg-white/5 p-2.5 text-white transition hover:border-[#00ff41]/50 hover:text-[#00ff41] lg:hidden"
+                className="glass-button rounded-full p-2.5 text-white transition hover:text-[#00ff41] lg:hidden"
               >
                 {isMenuOpen ? (
                   <X className="h-5 w-5" />
@@ -227,7 +223,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.2 }}
-                className="absolute left-5 right-5 top-20 z-50 flex flex-col gap-2 rounded-2xl border border-[#00ff41]/20 bg-[#050b07]/95 p-4 shadow-2xl backdrop-blur-2xl lg:hidden"
+                className="glass-panel absolute left-5 right-5 top-24 z-50 flex flex-col gap-2 rounded-3xl p-4 lg:hidden"
               >
                 {navigation.map((item) => (
                   <a
@@ -243,7 +239,7 @@ export default function Hero() {
                 <a
                   href="#contact"
                   onClick={() => setIsMenuOpen(false)}
-                  className="rounded-xl bg-[#00ff41] px-4 py-3 text-center text-sm font-bold text-black"
+                  className="mt-1 rounded-xl border border-[#00ff41]/40 bg-[#00ff41]/10 px-4 py-3 text-center text-sm font-bold text-[#00ff41]"
                 >
                   Contact Us
                 </a>
@@ -253,15 +249,14 @@ export default function Hero() {
 
           {/* Hero content */}
           <div className="grid flex-1 items-center gap-14 py-20 lg:grid-cols-2 lg:gap-12">
-
             {/* LEFT: HEADLINE */}
-            <div className="relative z-10">
 
+            <div className="relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
-                className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#00ff41]/25 bg-[#00ff41]/5 px-4 py-2"
+                className="glass-chip mb-8 inline-flex items-center gap-3 rounded-full px-4 py-2"
               >
                 <span className="h-2 w-2 animate-pulse rounded-full bg-[#00ff41] shadow-[0_0_12px_#00ff41]" />
                 <span className="text-[10px] font-bold tracking-[0.2em] text-[#9affad] sm:text-xs">
@@ -306,7 +301,7 @@ export default function Hero() {
               >
                 <a
                   href="#nodes"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#00ff41] px-7 py-4 text-sm font-bold text-black shadow-[0_0_30px_rgba(0,255,65,0.2)] transition duration-300 hover:-translate-y-1 hover:bg-[#9affad] hover:shadow-[0_0_40px_rgba(0,255,65,0.35)]"
+                  className="group inline-flex items-center gap-3 rounded-full border border-[#00ff41]/50 bg-[#00ff41] px-7 py-4 text-sm font-bold text-black shadow-[0_0_30px_rgba(0,255,65,0.2)] transition duration-300 hover:-translate-y-1 hover:bg-[#9affad] hover:shadow-[0_0_40px_rgba(0,255,65,0.35)]"
                 >
                   Explore Our Technology
                   <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -314,7 +309,7 @@ export default function Hero() {
 
                 <a
                   href="#architecture"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-white transition hover:border-[#00ff41]/60 hover:text-[#00ff41]"
+                  className="glass-button inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold text-white hover:text-[#00ff41]"
                 >
                   Discover Our Vision
                   <ArrowUpRight className="h-4 w-4" />
@@ -335,7 +330,7 @@ export default function Hero() {
                 ].map((item) => (
                   <span
                     key={item}
-                    className="flex items-center gap-2 text-[10px] font-semibold tracking-widest text-white/40"
+                    className="flex items-center gap-2 text-[10px] font-semibold tracking-widest text-white/50"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-[#00ff41]" />
                     {item}
@@ -345,6 +340,7 @@ export default function Hero() {
             </div>
 
             {/* RIGHT: OPERATIONS DASHBOARD */}
+
             <motion.div
               initial={{ opacity: 0, scale: 0.9, x: 30 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -353,8 +349,8 @@ export default function Hero() {
             >
               <div className="absolute inset-10 rounded-full bg-[#00ff41]/15 blur-[100px]" />
 
-              <div className="relative overflow-hidden rounded-3xl border border-[#00ff41]/25 bg-[#07120b]/90 p-5 shadow-[0_0_80px_rgba(0,255,65,0.09)] backdrop-blur-2xl sm:p-7">
-
+              {/* Main glass dashboard */}
+              <div className="glass-panel relative rounded-[2rem] p-5 sm:p-7">
                 {/* Dashboard header */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-5">
                   <div>
@@ -366,7 +362,7 @@ export default function Hero() {
                     </h2>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-full border border-[#00ff41]/20 bg-[#00ff41]/10 px-3 py-1.5">
+                  <div className="glass-chip flex items-center gap-2 rounded-full px-3 py-1.5">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00ff41]" />
                     <span className="text-[9px] font-bold tracking-wider text-[#00ff41]">
                       SYSTEM ACTIVE
@@ -375,7 +371,7 @@ export default function Hero() {
                 </div>
 
                 {/* Animated core */}
-                <div className="relative my-8 flex h-52 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0b2112] to-[#030604]">
+                <div className="glass-card relative my-8 flex h-52 items-center justify-center rounded-2xl">
                   <div className="absolute h-40 w-40 rounded-full border border-[#00ff41]/20" />
                   <div className="absolute h-32 w-32 rounded-full border border-[#00ff41]/30" />
                   <div className="absolute h-24 w-24 rounded-full border border-[#00ff41]/40" />
@@ -444,7 +440,7 @@ export default function Hero() {
                           delay: index * 0.4,
                           repeat: Infinity,
                         }}
-                        className="rounded-xl border border-white/10 bg-white/[0.035] p-4 transition hover:border-[#00ff41]/40"
+                        className="glass-card rounded-xl p-4"
                       >
                         <div className="flex items-center justify-between">
                           <Icon className="h-5 w-5 text-[#00ff41]" />
@@ -453,7 +449,7 @@ export default function Hero() {
                         <p className="mt-4 text-[10px] font-bold tracking-wider text-white">
                           {node.name}
                         </p>
-                        <p className="mt-1 text-[10px] text-white/40">
+                        <p className="mt-1 text-[10px] text-white/50">
                           {node.detail}
                         </p>
                       </motion.div>
@@ -463,7 +459,7 @@ export default function Hero() {
 
                 {/* Dashboard footer */}
                 <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-                  <span className="text-[9px] tracking-widest text-white/35">
+                  <span className="text-[9px] tracking-widest text-white/40">
                     ONE FOUNDATION. MULTIPLE CAPABILITIES.
                   </span>
                   <span className="font-mono text-[10px] text-[#00ff41]">
@@ -476,7 +472,7 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4, repeat: Infinity }}
-                className="absolute -left-5 top-1/3 hidden rounded-xl border border-[#00ff41]/25 bg-[#07120b]/95 p-4 shadow-xl backdrop-blur-xl sm:block"
+                className="glass-panel absolute -left-5 top-1/3 hidden rounded-2xl p-4 sm:block"
               >
                 <div className="flex items-center gap-2">
                   <Activity className="h-4 w-4 text-[#00ff41]" />
@@ -493,12 +489,12 @@ export default function Hero() {
 
           {/* Bottom hero strip */}
           <div className="flex items-center justify-between border-t border-white/10 py-5">
-            <span className="text-[9px] tracking-[0.25em] text-white/35">
+            <span className="text-[9px] tracking-[0.25em] text-white/40">
               SESANAAG TECH SOLUTION
             </span>
             <a
               href="#architecture"
-              className="text-[10px] tracking-widest text-white/45 transition hover:text-[#00ff41]"
+              className="text-[10px] tracking-widest text-white/50 transition hover:text-[#00ff41]"
             >
               SCROLL TO EXPLORE ↓
             </a>
@@ -512,8 +508,9 @@ export default function Hero() {
         id="architecture"
         className="relative overflow-hidden border-t border-[#00ff41]/10 bg-[#050a07] px-5 py-24 text-white sm:px-8"
       >
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
+        <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-[#00ff41]/[0.06] blur-[110px]" />
 
+        <div className="relative mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
           <div>
             <span className="text-xs font-semibold tracking-[0.25em] text-[#00ff41]">
               THE PHILOSOPHY
@@ -553,13 +550,13 @@ export default function Hero() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00ff41]/40 hover:bg-[#00ff41]/[0.04]"
+                  className="glass-card rounded-2xl p-5"
                 >
                   <Icon className="h-7 w-7 text-[#00ff41] transition-transform group-hover:scale-110" />
                   <h3 className="mt-5 text-sm font-bold tracking-wider">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-6 text-white/45">
+                  <p className="mt-2 text-xs leading-6 text-white/50">
                     {item.description}
                   </p>
                 </motion.div>
@@ -575,8 +572,9 @@ export default function Hero() {
         id="nodes"
         className="relative bg-[#030604] px-5 py-24 text-white sm:px-8"
       >
-        <div className="mx-auto max-w-7xl">
+        <div className="pointer-events-none absolute left-1/3 top-20 h-80 w-80 rounded-full bg-[#00ff41]/[0.045] blur-[120px]" />
 
+        <div className="relative mx-auto max-w-7xl">
           <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <span className="text-xs font-semibold tracking-[0.25em] text-[#00ff41]">
@@ -591,7 +589,7 @@ export default function Hero() {
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm leading-7 text-white/45">
+            <p className="max-w-sm text-sm leading-7 text-white/50">
               Specialized operational nodes designed to work together,
               reducing the administrative burden of running a software
               business.
@@ -609,7 +607,7 @@ export default function Hero() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.055] to-transparent p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#00ff41]/40"
+                  className="glass-card group relative rounded-2xl p-6"
                 >
                   <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-[#00ff41]/5 blur-3xl transition group-hover:bg-[#00ff41]/20" />
 
@@ -617,7 +615,7 @@ export default function Hero() {
                     <span className="font-mono text-xs text-[#00ff41]">
                       NODE_{node.number}
                     </span>
-                    <Icon className="h-6 w-6 text-white/50 transition group-hover:text-[#00ff41]" />
+                    <Icon className="h-6 w-6 text-white/55 transition group-hover:text-[#00ff41]" />
                   </div>
 
                   <h3 className="relative mt-9 text-sm font-bold tracking-wide">
@@ -628,12 +626,12 @@ export default function Hero() {
                     {node.subtitle}
                   </p>
 
-                  <p className="relative mt-5 min-h-[90px] text-xs leading-6 text-white/45">
+                  <p className="relative mt-5 min-h-[90px] text-xs leading-6 text-white/50">
                     {node.description}
                   </p>
 
                   <div className="relative mt-5 border-t border-white/10 pt-4">
-                    <span className="text-[9px] font-semibold tracking-[0.2em] text-white/35">
+                    <span className="text-[9px] font-semibold tracking-[0.2em] text-white/40">
                       {node.status}
                     </span>
                   </div>
@@ -648,10 +646,11 @@ export default function Hero() {
 
       <section
         id="roadmap"
-        className="border-t border-white/5 bg-[#060b07] px-5 py-24 text-white sm:px-8"
+        className="relative overflow-hidden border-t border-white/5 bg-[#060b07] px-5 py-24 text-white sm:px-8"
       >
-        <div className="mx-auto max-w-7xl">
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#00ff41]/[0.05] blur-[120px]" />
 
+        <div className="relative mx-auto max-w-7xl">
           <span className="text-xs font-semibold tracking-[0.25em] text-[#00ff41]">
             THE EVOLUTION
           </span>
@@ -670,10 +669,10 @@ export default function Hero() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.12 }}
-                className={`rounded-2xl border p-7 transition duration-300 hover:-translate-y-1 ${
+                className={`glass-card rounded-2xl p-7 ${
                   phase.current
-                    ? "border-[#00ff41]/40 bg-[#00ff41]/[0.06]"
-                    : "border-white/10 bg-white/[0.02] hover:border-[#00ff41]/30"
+                    ? "border-[#00ff41]/40"
+                    : ""
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -682,7 +681,7 @@ export default function Hero() {
                   </span>
 
                   {phase.current && (
-                    <span className="rounded-full bg-[#00ff41]/10 px-3 py-1 text-[9px] font-bold text-[#00ff41]">
+                    <span className="glass-chip rounded-full px-3 py-1 text-[9px] font-bold text-[#00ff41]">
                       CURRENT
                     </span>
                   )}
@@ -692,7 +691,7 @@ export default function Hero() {
                   {phase.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-7 text-white/45">
+                <p className="mt-4 text-sm leading-7 text-white/50">
                   {phase.description}
                 </p>
               </motion.div>
@@ -708,7 +707,6 @@ export default function Hero() {
         className="border-t border-[#00ff41]/10 bg-[#030604] px-5 py-12 text-white sm:px-8"
       >
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 sm:flex-row sm:items-center">
-
           <div className="flex items-center gap-3">
             <Image
               src="/assets/logo.svg"
@@ -725,7 +723,7 @@ export default function Hero() {
               <p className="text-[9px] font-bold tracking-[0.3em] text-[#00ff41]">
                 TECH SOLUTION
               </p>
-              <p className="mt-2 text-xs text-white/35">
+              <p className="mt-2 text-xs text-white/40">
                 The foundation behind independent innovation.
               </p>
             </div>
@@ -734,13 +732,13 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-6">
             <a
               href="#architecture"
-              className="text-sm text-white/50 transition hover:text-[#00ff41]"
+              className="text-sm text-white/55 transition hover:text-[#00ff41]"
             >
               Architecture
             </a>
             <a
               href="#nodes"
-              className="text-sm text-white/50 transition hover:text-[#00ff41]"
+              className="text-sm text-white/55 transition hover:text-[#00ff41]"
             >
               Solutions
             </a>
@@ -755,7 +753,7 @@ export default function Hero() {
         </div>
 
         <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-6">
-          <p className="text-xs text-white/30">
+          <p className="text-xs text-white/35">
             © {new Date().getFullYear()} Sesanaag Tech Solution. All rights reserved.
           </p>
         </div>
@@ -763,4 +761,3 @@ export default function Hero() {
     </div>
   );
 }
-
