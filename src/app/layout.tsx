@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ananta Sesa | The Unified Developer Engine",
     description: "The Synthetic Agency built into a single local codebase.",
-    url: "https://anantasesa.com",
+    url: "https://anantasesa.com/assets/opengraph-image.jpg",
     siteName: "Ananta Sesa",
     images: [
       {
