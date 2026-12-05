@@ -15,15 +15,7 @@ export default function ShinyText({
 }: ShinyTextProps) {
   return (
     <motion.span
-      className={`inline-block bg-clip-text text-transparent ${className}`}
-      style={{
-        backgroundImage:
-          "linear-gradient(100deg, #008F11 0%, #00FF41 25%, #D9FFE1 50%, #00FF41 75%, #008F11 100%)",
-        backgroundSize: "250% 100%",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-      }}
+      className={`shiny-text inline-block bg-clip-text text-transparent ${className}`}
       animate={{
         backgroundPosition: ["200% 0%", "-200% 0%"],
       }}
