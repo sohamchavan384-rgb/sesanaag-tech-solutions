@@ -20,12 +20,13 @@ const ogImage = "/assets/opengraph-image.jpg";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
-  title: "Sesanaag Tech Solution | Intelligent Software & AI Systems",
+  // Browser tab title
+  title: "SESANAAG TECH SOLUTIONS",
 
   description:
     "We build intelligent software, AI-powered business systems and powerful digital experiences. Build smarter. Operate better. Grow with confidence.",
 
-  applicationName: "Sesanaag Tech Solution",
+  applicationName: "SESANAAG TECH SOLUTIONS",
 
   icons: {
     icon: "/assets/favicon.svg",
@@ -33,17 +34,17 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Sesanaag Tech Solution",
+    title: "SESANAAG TECH SOLUTIONS",
     description:
       "From intelligent software to AI-powered business systems, we turn complex ideas into powerful digital experiences.",
     url: siteUrl,
-    siteName: "Sesanaag Tech Solution",
+    siteName: "SESANAAG TECH SOLUTIONS",
     images: [
       {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: "Sesanaag Tech Solution",
+        alt: "SESANAAG TECH SOLUTIONS",
         type: "image/jpeg",
       },
     ],
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Sesanaag Tech Solution",
+    title: "SESANAAG TECH SOLUTIONS",
     description:
       "Intelligent software and AI-powered business systems.",
     images: [ogImage],
@@ -75,7 +76,7 @@ export default function RootLayout({
         className={`${inter.variable} ${jetbrains.variable} font-sans antialiased selection:bg-emerald-500/30`}
       >
         <ThemeProvider>
-          <main className="flex min-h-screen flex-col bg-[#F3F4F6] text-gray-900 transition-colors duration-300 dark:bg-[#0A0A0A] dark:text-[#F3F4F6]">
+          <main className="flex min-h-screen flex-col bg-white text-[#263c38] transition-colors duration-300 dark:bg-[#030604] dark:text-white">
             {children}
           </main>
         </ThemeProvider>
