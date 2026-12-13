@@ -1094,21 +1094,26 @@ export default function Hero() {
             </div>
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-              <ThemeToggle />
-              <a
-                href="#project-inquiry"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#00ff41]/30 bg-white/[0.055] px-3 py-2.5 text-[10px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition duration-300 hover:border-[#00ff41]/70 hover:bg-[#00ff41]/10 hover:text-[#9affad] sm:px-5 sm:py-3 sm:text-xs"
-              >
-                <span className="whitespace-nowrap">Book an Appointment</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <a
-                href="#architecture"
-                className="hidden whitespace-nowrap text-xs font-medium text-white/55 transition-colors hover:text-white sm:block"
-              >
-                About Us
-              </a>
-            </div>
+  {/* Theme toggle stays at the top-right on mobile and desktop */}
+  <ThemeToggle />
+
+  {/* Desktop appointment button */}
+  <a
+    href="#project-inquiry"
+    className="group hidden items-center gap-2 rounded-full border border-[#00ff41]/30 bg-white/[0.055] px-5 py-3 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition duration-300 hover:border-[#00ff41]/70 hover:bg-[#00ff41]/10 hover:text-[#9affad] sm:inline-flex"
+  >
+    <span className="whitespace-nowrap">Book an Appointment</span>
+    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+  </a>
+
+  {/* Desktop About Us link */}
+  <a
+    href="#architecture"
+    className="hidden whitespace-nowrap text-xs font-medium text-white/55 transition-colors hover:text-white sm:block"
+  >
+    About Us
+  </a>
+</div>
           </header>
 
           {/* NAVIGATION DRAWER */}
@@ -1228,16 +1233,34 @@ export default function Hero() {
               </motion.p>
             </div>
 
-            {/* RIGHT: ENGINE */}
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, scale: 0.96, x: 20 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 0.9, delay: 0.15 }}
-              className="relative mx-auto w-full min-w-0 max-w-[900px] lg:-mr-8"
-            >
-              <GearEngine reducedMotion={reducedMotion} />
-            </motion.div>
-          </div>
+           {/* RIGHT: ENGINE */}
+<motion.div
+  initial={reducedMotion ? false : { opacity: 0, scale: 0.96, x: 20 }}
+  animate={{ opacity: 1, scale: 1, x: 0 }}
+  transition={{ duration: 0.9, delay: 0.15 }}
+  className="relative mx-auto w-full min-w-0 max-w-[900px] lg:-mr-8"
+>
+  <GearEngine reducedMotion={reducedMotion} />
+</motion.div>
+
+{/* MOBILE ACTIONS: BELOW THE TERMINAL */}
+<div className="flex w-full flex-col gap-4 pb-6 sm:hidden">
+  <a
+    href="#project-inquiry"
+    className="group flex w-full items-center justify-center gap-3 rounded-full border border-[#00ff41]/40 bg-[#00ff41]/10 px-6 py-4 text-sm font-bold text-[#9affad] shadow-[0_0_30px_rgba(0,255,65,0.08)] backdrop-blur-xl transition hover:bg-[#00ff41]/20"
+  >
+    Book an Appointment
+    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+  </a>
+
+  <a
+    href="#architecture"
+    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white/75 backdrop-blur-xl transition hover:border-[#00ff41]/40 hover:text-[#9affad]"
+  >
+    About Us
+    <ArrowUpRight className="h-4 w-4" />
+  </a>
+</div>
 
           {/* BOTTOM HERO STRIP */}
           <div className="flex items-center justify-between border-t border-white/10 py-5">
@@ -1251,6 +1274,7 @@ export default function Hero() {
               SCROLL TO EXPLORE ↓
             </a>
           </div>
+        </div>
         </div>
       </section>
 
