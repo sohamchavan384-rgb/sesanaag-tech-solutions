@@ -172,7 +172,7 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
             src="/images/cobra-transparent.png"
             alt=""
             fill
-            sizes="(max-width: 768px) 75vw, 600px"
+            sizes="(max-width: 790px) 75vw, 600px"
             className="object-contain opacity-[0.20]"
           />
         </div>
