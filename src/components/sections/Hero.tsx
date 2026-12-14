@@ -117,14 +117,8 @@ const roadmap = [
    operational gears, decorative green gears and terminal.
 ========================================================= */
 
-function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
-  const smallGearCentres = [
-    { x: 190, y: 165, number: "01" },
-    { x: 710, y: 165, number: "02" },
-    { x: 190, y: 470, number: "03" },
-    { x: 710, y: 470, number: "04" },
-  ];
 
+function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
   const terminalLines = [
     ["OUTBOUND", "OPERATIONAL"],
     ["INTAKE", "CONNECTED"],
@@ -132,795 +126,281 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
     ["QUALITY", "VERIFIED"],
   ];
 
-  const gearRotation = (duration: number) =>
-    reducedMotion
-      ? {}
-      : {
-          rotate: -360,
-          transition: {
-            duration,
-            repeat: Infinity,
-            ease: "linear" as const,
-          },
-        };
+  const labels = [
+    { number: "01", name: "AI ENGINE", position: "left-[48%] top-[-9%]" },
+    { number: "01", name: "OUTBOUND", position: "left-[12%] top-[3%]" },
+    { number: "02", name: "INTAKE", position: "right-[7%] top-[3%]" },
+    { number: "03", name: "TRANSFERS", position: "left-[12%] top-[50%]" },
+    { number: "04", name: "QUALITY", position: "right-[7%] top-[50%]" },
+  ];
+
+  const gears = [
+    "left-[9%] top-[13%] h-12 w-12",
+    "right-[10%] top-[13%] h-10 w-10",
+    "left-[3%] top-[48%] h-9 w-9",
+    "right-[3%] top-[48%] h-9 w-9",
+    "left-[30%] top-[72%] h-10 w-10",
+    "right-[30%] top-[72%] h-8 w-8",
+  ];
 
   return (
     <div className="relative mx-auto w-full max-w-[900px]">
-      <div className="pointer-events-none absolute inset-[10%] rounded-full bg-emerald-400/[0.07] blur-[130px]" />
+      {/* Green ambient glow */}
+      <div className="pointer-events-none absolute inset-[8%] rounded-full bg-[#00ff41]/[0.10] blur-[110px]" />
 
-      <svg
-        viewBox="0 0 900 900"
-        role="img"
-        aria-label="Sesanaag intelligent systems engine showing connected mechanical gears, operational pipelines and a live system terminal"
-        className="relative z-10 block h-auto w-full overflow-visible"
-      >
-        <defs>
-          <linearGradient id="engine-metal-face" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#c4ceca" />
-            <stop offset="15%" stopColor="#58635f" />
-            <stop offset="38%" stopColor="#151d1b" />
-            <stop offset="65%" stopColor="#35413c" />
-            <stop offset="84%" stopColor="#101715" />
-            <stop offset="100%" stopColor="#89938e" />
-          </linearGradient>
+      {/* COBRA VISUAL */}
+      <div className="relative isolate aspect-square w-full overflow-visible rounded-[2rem]">
 
-          <linearGradient id="engine-metal-edge" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#e0e7e3" />
-            <stop offset="24%" stopColor="#74807b" />
-            <stop offset="55%" stopColor="#202a26" />
-            <stop offset="100%" stopColor="#9aa49e" />
-          </linearGradient>
+        {/* Local COBRA video — full opacity */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+          src="/images/cobra-video.mp4"
+        />
 
-          <linearGradient id="engine-metal-dark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#58655f" />
-            <stop offset="35%" stopColor="#151d1a" />
-            <stop offset="70%" stopColor="#080e0b" />
-            <stop offset="100%" stopColor="#68736d" />
-          </linearGradient>
+        {/* Subtle dark edge treatment, not applied to the video element */}
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_48%,rgba(2,8,4,0.38)_100%)]" />
 
-          <linearGradient id="engine-pipe-metal" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#aeb9b3" />
-            <stop offset="18%" stopColor="#27332d" />
-            <stop offset="50%" stopColor="#111a15" />
-            <stop offset="82%" stopColor="#536059" />
-            <stop offset="100%" stopColor="#111715" />
-          </linearGradient>
+        {/* COBRA transparent artwork */}
+        <div className="pointer-events-none absolute inset-[12%] z-[3]">
+          <Image
+            src="/images/cobra-transparent.png"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 75vw, 600px"
+            className="object-contain opacity-[0.20]"
+          />
+        </div>
 
-          <linearGradient id="engine-pipe-light" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#00ff41" stopOpacity="0.05" />
-            <stop offset="50%" stopColor="#a0ffad" stopOpacity="1" />
-            <stop offset="100%" stopColor="#00ff41" stopOpacity="0.05" />
-          </linearGradient>
-
-          <radialGradient id="engine-chip-glow">
-            <stop offset="0%" stopColor="#00ff41" stopOpacity="0.25" />
-            <stop offset="65%" stopColor="#00ff41" stopOpacity="0.07" />
-            <stop offset="100%" stopColor="#00ff41" stopOpacity="0" />
-          </radialGradient>
-
-          <filter id="engine-gear-shadow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur" />
-            <feOffset dy="8" result="offset" />
-            <feComponentTransfer>
-              <feFuncA type="linear" slope="0.65" />
-            </feComponentTransfer>
-            <feMerge>
-              <feMergeNode />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-
-          <filter id="engine-green-glow" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-
-          <pattern id="engine-circuit-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path
-              d="M32 0H0V32"
-              fill="none"
-              stroke="#7a9488"
-              strokeOpacity="0.075"
-              strokeWidth="0.7"
-            />
-          </pattern>
-
-          {/* Main small metallic gear */}
-          <g id="engine-small-gear">
-            {Array.from({ length: 10 }).map((_, i) => (
-              <rect
-                key={i}
-                x="-12"
-                y="-75"
-                width="24"
-                height="25"
-                rx="3"
-                transform={`rotate(${i * 36})`}
-                fill="url(#engine-metal-edge)"
-                stroke="#111816"
-                strokeWidth="2"
-              />
-            ))}
-
-            <circle r="60" fill="url(#engine-metal-face)" stroke="#a1aaa6" strokeWidth="2.5" />
-            <circle r="53" fill="none" stroke="#101715" strokeWidth="5" />
-            <circle
-              r="47"
-              fill="none"
-              stroke="#00ff41"
-              strokeOpacity="0.68"
-              strokeWidth="1.7"
-              filter="url(#engine-green-glow)"
-            />
-            <circle r="39" fill="url(#engine-metal-dark)" stroke="#64706b" strokeWidth="2" />
-
-            {Array.from({ length: 6 }).map((_, i) => (
-              <g key={i} transform={`rotate(${i * 60})`}>
-                <path
-                  d="M-8 -34L-13 -20L-8 -10H8L13 -20L8 -34Z"
-                  fill="#030806"
-                  stroke="#65716c"
-                  strokeWidth="1.5"
-                />
-                <path d="M0 -34V-18" stroke="#00ff41" strokeOpacity="0.45" strokeWidth="1.2" />
+        
+        {/* Green decorative gears only — no metallic gears */}
+        {gears.map((position, index) => (
+          <motion.div
+            key={position}
+            className={`pointer-events-none absolute z-[5] ${position}`}
+            animate={reducedMotion ? {} : { rotate: index % 2 === 0 ? 360 : -360 }}
+            transition={{
+              duration: 18 + index * 2,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          >
+            <svg viewBox="0 0 100 100" className="h-full w-full">
+              <g
+                fill="#06180b"
+                stroke="#00ff41"
+                strokeWidth="3"
+                strokeLinejoin="round"
+              >
+                <path d="M42 5H58L62 18L72 22L84 16L94 28L88 40L92 50L88 60L94 72L84 84L72 78L62 82L58 95H42L38 82L28 78L16 84L6 72L12 60L8 50L12 40L6 28L16 16L28 22L38 18Z" />
+                <circle cx="50" cy="50" r="24" fill="#06180b" />
+                <circle cx="50" cy="50" r="12" fill="#00ff41" fillOpacity="0.18" />
+                <circle cx="50" cy="50" r="4" fill="#9affad" stroke="none" />
               </g>
-            ))}
+            </svg>
+          </motion.div>
+        ))}
 
-            <circle r="19" fill="url(#engine-metal-edge)" stroke="#0b100e" strokeWidth="3" />
-            <circle r="12" fill="url(#engine-metal-dark)" stroke="#8b9691" strokeWidth="1.5" />
-            <circle r="4" fill="#b4bfba" stroke="#111" strokeWidth="1.5" />
-            <circle r="2" fill="#00ff41" filter="url(#engine-green-glow)" />
-          </g>
+        {/* Independent system labels */}
+        {labels.map((label, index) => (
+          <motion.div
+            key={label.number}
+            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: reducedMotion ? 0 : 0.4 + index * 0.18 }}
+            className={`absolute z-10 ${label.position} rounded-xl border border-[#00ff41]/35 bg-[#020704]/90 px-3 py-2 shadow-[0_0_24px_rgba(0,255,65,0.12)] backdrop-blur-md sm:px-4 sm:py-3`}
+          >
+            <div className="font-mono text-[8px] font-semibold tracking-[0.2em] text-[#00ff41]/70 sm:text-[9px]">
+              {label.number}
+            </div>
+            <div className="mt-1 whitespace-nowrap font-mono text-[9px] font-extrabold tracking-[0.12em] text-white sm:text-xs">
+              {label.name}
+            </div>
+            <div className="mt-1 flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00ff41] shadow-[0_0_8px_#00ff41]" />
+              <span className="font-mono text-[7px] tracking-widest text-[#9affad]/70">
+                ACTIVE
+              </span>
+            </div>
+          </motion.div>
+        ))}
 
-          {/* Decorative green gear */}
-          <g id="engine-green-gear">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <rect
-                key={i}
-                x="-6"
-                y="-34"
-                width="12"
-                height="12"
-                rx="2"
-                transform={`rotate(${i * 30})`}
-                fill="#00a92b"
-                stroke="#06230e"
-                strokeWidth="1"
-              />
-            ))}
-            <circle r="27" fill="#07140b" stroke="#00ff41" strokeWidth="2" />
-            <circle r="20" fill="none" stroke="#00ff41" strokeOpacity="0.55" strokeWidth="2" />
-            <circle r="11" fill="#0c2412" stroke="#00ff41" strokeWidth="2" />
-            <circle r="4" fill="#9affad" />
-          </g>
+        {/* Green pipeline paths */}
+        <svg
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 z-[6] h-full w-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id="cobra-pipeline-glow">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
 
-          <g id="engine-bolt">
-            <circle r="5" fill="#101715" stroke="#aab4b0" strokeWidth="1.5" />
-            <path d="M-2.5 0H2.5" stroke="#65716d" strokeWidth="1" />
-          </g>
-        </defs>
-
-        {/* Technical background */}
-        <rect width="900" height="900" fill="url(#engine-circuit-grid)" opacity="0.45" />
-
-        <g fill="none" stroke="#00ff41" strokeOpacity="0.15" strokeWidth="1.2">
-          <path d="M0 40H75V80H120" />
-          <path d="M900 45H825V85H780" />
-          <path d="M0 575H65V545H115" />
-          <path d="M900 575H835V545H785" />
-          <path d="M390 0V50H420V80" />
-          <path d="M510 0V50H480V80" />
-          <path d="M35 300H85V330H115" />
-          <path d="M865 300H815V330H785" />
-        </g>
-
-        <g fill="#00ff41" opacity="0.4">
-          <circle cx="75" cy="40" r="3" />
-          <circle cx="825" cy="45" r="3" />
-          <circle cx="65" cy="575" r="3" />
-          <circle cx="835" cy="575" r="3" />
-        </g>
-
-        {/* =================================================
-            GREEN PIPE NETWORK
-            Behind the metallic gears.
-        ================================================= */}
-
-        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {[
-            "M190 240V270Q190 290 215 290H300",
-            "M710 240V270Q710 290 685 290H600",
-            "M190 395V350Q190 325 215 325H300",
-            "M710 395V350Q710 325 685 325H600",
-          ].map((path, i) => (
-            <g key={i}>
-              <path d={path} stroke="#050c08" strokeWidth="23" />
-              <path d={path} stroke="url(#engine-pipe-metal)" strokeWidth="17" />
-              <path d={path} stroke="#a4afaa" strokeOpacity="0.3" strokeWidth="2" />
-              <path d={path} stroke="#00ff41" strokeOpacity="0.35" strokeWidth="5" />
-
-              {!reducedMotion && (
-                <motion.path
-                  d={path}
-                  stroke="url(#engine-pipe-light)"
-                  strokeWidth="3"
-                  strokeDasharray="16 42"
-                  animate={{ strokeDashoffset: [0, -116] }}
-                  transition={{
-                    duration: 2.8 + i * 0.25,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  filter="url(#engine-green-glow)"
-                />
-              )}
-            </g>
-          ))}
-
-          {/* Central connection to the terminal */}
-          <path d="M450 455V690" stroke="#050c08" strokeWidth="28" />
-          <path d="M450 455V690" stroke="url(#engine-pipe-metal)" strokeWidth="20" />
-          <path d="M450 455V690" stroke="#00ff41" strokeOpacity="0.42" strokeWidth="5" />
-
-          {!reducedMotion && (
-            <motion.path
-              d="M450 455V690"
-              stroke="#9affad"
-              strokeWidth="3"
-              strokeDasharray="15 35"
-              animate={{ strokeDashoffset: [0, -100] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
-              filter="url(#engine-green-glow)"
-            />
-          )}
-
-          {/* Terminal side connections */}
-          <path d="M450 670H250V700" stroke="#050c08" strokeWidth="20" />
-          <path d="M450 670H650V700" stroke="#050c08" strokeWidth="20" />
-          <path d="M450 670H250V700" stroke="url(#engine-pipe-metal)" strokeWidth="13" />
-          <path d="M450 670H650V700" stroke="url(#engine-pipe-metal)" strokeWidth="13" />
-          <path d="M450 670H250V700" stroke="#00ff41" strokeOpacity="0.35" strokeWidth="3" />
-          <path d="M450 670H650V700" stroke="#00ff41" strokeOpacity="0.35" strokeWidth="3" />
-        </g>
-
-        {/* Pipeline collars */}
-        <g fill="url(#engine-metal-edge)" stroke="#0a100e" strokeWidth="2">
-          <rect x="181" y="245" width="18" height="13" rx="3" />
-          <rect x="701" y="245" width="18" height="13" rx="3" />
-          <rect x="181" y="382" width="18" height="13" rx="3" />
-          <rect x="701" y="382" width="18" height="13" rx="3" />
-          <rect x="439" y="455" width="22" height="15" rx="3" />
-          <rect x="439" y="678" width="22" height="15" rx="3" />
-        </g>
-
-        {/* =================================================
-            CENTRAL METALLIC GEAR
-        ================================================= */}
-
-        <g transform="translate(450 310)" filter="url(#engine-gear-shadow)">
-          <circle r="165" fill="#080e0c" stroke="#aeb8b3" strokeWidth="4" />
-          <circle r="157" fill="url(#engine-metal-face)" stroke="#202a26" strokeWidth="5" />
-          <circle r="145" fill="none" stroke="#8b9691" strokeOpacity="0.55" strokeWidth="2" />
-          <circle
-            r="137"
+          <g
             fill="none"
             stroke="#00ff41"
-            strokeOpacity="0.7"
-            strokeWidth="3"
-            filter="url(#engine-green-glow)"
-          />
-          <circle r="127" fill="none" stroke="#080e0c" strokeWidth="7" />
-
-          <motion.g
-            animate={gearRotation(30)}
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
+            strokeWidth="2"
+            strokeOpacity="0.0"
+            strokeLinecap="round"
+            filter="url(#cobra-pipeline-glow)"
           >
-            {/* Twelve large gear teeth */}
-            {Array.from({ length: 12 }).map((_, i) => (
-              <rect
-                key={i}
-                x="-19"
-                y="-174"
-                width="38"
-                height="34"
-                rx="4"
-                transform={`rotate(${i * 30})`}
-                fill="url(#engine-metal-edge)"
-                stroke="#111916"
-                strokeWidth="3"
-              />
-            ))}
+            <path d="M170 350 C170 570 300 690 500 785" />
+            <path d="M830 350 C830 570 700 690 500 785" />
+            <path d="M170 620 C220 710 340 755 500 785" />
+            <path d="M830 620 C780 710 660 755 500 785" />
+          </g>
 
-            {/* Four broad mechanical spokes */}
-            <path
-              d="M-22 -120H22L40 -40L120 -22V22L40 40L22 120H-22L-40 40L-120 22V-22L-40 -40Z"
-              fill="url(#engine-metal-face)"
-              stroke="#9aa49f"
-              strokeWidth="2"
-            />
-
-            <path
-              d="M-21 -118H21L38 -38L118 -21"
-              fill="none"
-              stroke="#d1d9d5"
-              strokeOpacity="0.45"
-              strokeWidth="3"
-            />
-
-            <path
-              d="M118 21L38 38L21 118H-21"
-              fill="none"
-              stroke="#080e0c"
-              strokeWidth="4"
-            />
-
-            <path
-              d="M-118 21L-38 38L-21 118"
-              fill="none"
-              stroke="#9ba6a1"
-              strokeOpacity="0.3"
-              strokeWidth="2"
-            />
-
-            <path
-              d="M-118 -21L-38 -38L-21 -118"
-              fill="none"
-              stroke="#080e0c"
-              strokeWidth="4"
-            />
-
-            {/* Green circuit traces */}
+          {!reducedMotion && (
             <g
               fill="none"
-              stroke="#00ff41"
-              strokeWidth="2"
-              strokeOpacity="0.85"
-              filter="url(#engine-green-glow)"
+              stroke="#b5ffc1"
+              strokeWidth="0.2"
+              strokeDasharray="12 30"
+              strokeLinecap="round"
+              filter="url(#cobra-pipeline-glow)"
             >
-              <path d="M-90 -82H-62L-48 -68V-48" />
-              <path d="M90 -82H62L48 -68V-48" />
-              <path d="M-90 82H-62L-48 68V48" />
-              <path d="M90 82H62L48 68V48" />
+              <motion.path
+                d="M170 350 C170 570 300 690 500 785"
+                animate={{ strokeDashoffset: [0, -168] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.path
+                d="M830 350 C830 570 700 690 500 785"
+                animate={{ strokeDashoffset: [0, -168] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.path
+                d="M170 620 C220 710 340 755 500 785"
+                animate={{ strokeDashoffset: [0, -168] }}
+                transition={{ duration: 2.3, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.path
+                d="M830 620 C780 710 660 755 500 785"
+                animate={{ strokeDashoffset: [0, -168] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: "linear" }}
+              />
             </g>
-
-            <g fill="#9affad">
-              <circle cx="-48" cy="-48" r="3.5" />
-              <circle cx="48" cy="-48" r="3.5" />
-              <circle cx="-48" cy="48" r="3.5" />
-              <circle cx="48" cy="48" r="3.5" />
-            </g>
-          </motion.g>
-
-          {/* Rim bolts */}
-          {Array.from({ length: 12 }).map((_, i) => (
-            <use
-              key={i}
-              href="#engine-bolt"
-              transform={`rotate(${i * 30}) translate(150 0)`}
-            />
-          ))}
-
-          {/* Central fixed hub */}
-          <circle r="73" fill="url(#engine-metal-dark)" stroke="#a2ada7" strokeWidth="3" />
-          <circle
-            r="63"
-            fill="none"
-            stroke="#00ff41"
-            strokeWidth="3"
-            strokeOpacity="0.9"
-            filter="url(#engine-green-glow)"
-          />
-          <circle r="53" fill="#09110d" stroke="#56625c" strokeWidth="3" />
-          <circle r="47" fill="url(#engine-chip-glow)" />
-
-          {/* Chip pins */}
-          {Array.from({ length: 5 }).map((_, i) => (
-            <g key={i} stroke="#a8b4ae" strokeWidth="3" strokeLinecap="round">
-              <path d={`M${-24 + i * 12} -55V-64`} />
-              <path d={`M${-24 + i * 12} 55V64`} />
-              <path d={`M-55 ${-24 + i * 12}H-64`} />
-              <path d={`M55 ${-24 + i * 12}H64`} />
-            </g>
-          ))}
-
-          <rect
-            x="-36"
-            y="-36"
-            width="72"
-            height="72"
-            rx="9"
-            fill="url(#engine-metal-face)"
-            stroke="#b5c0ba"
-            strokeWidth="2"
-          />
-
-          <rect
-            x="-29"
-            y="-29"
-            width="58"
-            height="58"
-            rx="6"
-            fill="#07100a"
-            stroke="#00ff41"
-            strokeOpacity="0.8"
-            strokeWidth="1.5"
-          />
-
-          <text
-            x="0"
-            y="-1"
-            textAnchor="middle"
-            fill="#b9ffc5"
-            fontSize="27"
-            fontWeight="800"
-            letterSpacing="1"
-          >
-            AI
-          </text>
-
-          <text
-            x="0"
-            y="16"
-            textAnchor="middle"
-            fill="#9affad"
-            fontSize="8"
-            fontWeight="700"
-            letterSpacing="1.5"
-          >
-            ENGINE
-          </text>
-        </g>
-
-        {/* =================================================
-            FOUR METALLIC OPERATIONAL GEARS
-        ================================================= */}
-
-        {smallGearCentres.map((gear) => (
-          <g
-            key={gear.number}
-            transform={`translate(${gear.x} ${gear.y})`}
-            filter="url(#engine-gear-shadow)"
-          >
-            <motion.g
-              animate={gearRotation(15)}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <use href="#engine-small-gear" />
-            </motion.g>
-          </g>
-        ))}
-
-        {/* Gear numbers */}
-        {smallGearCentres.map((gear) => (
-          <text
-            key={gear.number}
-            x={gear.x}
-            y={gear.y - 94}
-            fill="#00ff41"
-            fontSize="13"
-            fontWeight="800"
-            letterSpacing="1"
-            textAnchor="middle"
-            filter="url(#engine-green-glow)"
-          >
-            {gear.number}
-          </text>
-        ))}
-
-        {/* =================================================
-            SMALL GREEN DECORATIVE GEARS
-        ================================================= */}
-
-        <g opacity="0.85">
-          <g transform="translate(320 115) scale(0.75)">
-            <motion.g
-              animate={reducedMotion ? {} : { rotate: 360 }}
-              transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <use href="#engine-green-gear" />
-            </motion.g>
-          </g>
-
-          <g transform="translate(580 115) scale(0.58)">
-            <motion.g
-              animate={reducedMotion ? {} : { rotate: -360 }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <use href="#engine-green-gear" />
-            </motion.g>
-          </g>
-
-          <g transform="translate(105 320) scale(0.7)">
-            <motion.g
-              animate={reducedMotion ? {} : { rotate: -360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <use href="#engine-green-gear" />
-            </motion.g>
-          </g>
-
-          <g transform="translate(795 320) scale(0.7)">
-            <motion.g
-              animate={reducedMotion ? {} : { rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <use href="#engine-green-gear" />
-            </motion.g>
-          </g>
-
-          <g transform="translate(350 610) scale(0.65)">
-            <motion.g
-              animate={reducedMotion ? {} : { rotate: 360 }}
-              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <use href="#engine-green-gear" />
-            </motion.g>
-          </g>
-
-          <g transform="translate(550 610) scale(0.5)">
-            <motion.g
-              animate={reducedMotion ? {} : { rotate: -360 }}
-              transition={{ duration: 19, repeat: Infinity, ease: "linear" }}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <use href="#engine-green-gear" />
-            </motion.g>
-          </g>
-        </g>
-
-        {/* =================================================
-            LABELS
-        ================================================= */}
-
-        <g fontFamily="Arial, sans-serif">
-          <text
-            x="80"
-            y="260"
-            fill="#f4f7f5"
-            fontSize="14"
-            fontWeight="800"
-            letterSpacing="1.3"
-          >
-            OUTBOUND
-          </text>
-          <text x="80" y="278" fill="#9aa49f" fontSize="10">
-            Lead discovery &amp; outreach
-          </text>
-
-          <text
-            x="820"
-            y="260"
-            fill="#f4f7f5"
-            fontSize="14"
-            fontWeight="800"
-            textAnchor="end"
-            letterSpacing="1.3"
-          >
-            INTAKE
-          </text>
-          <text
-            x="820"
-            y="278"
-            fill="#9aa49f"
-            fontSize="10"
-            textAnchor="end"
-          >
-            Data qualification &amp; collection
-          </text>
-
-          <text
-            x="80"
-            y="575"
-            fill="#f4f7f5"
-            fontSize="13"
-            fontWeight="800"
-            letterSpacing="1"
-          >
-            TRANSFERS
-          </text>
-          <text x="80" y="592" fill="#9aa49f" fontSize="9.5">
-            Intelligent workflow &amp; movement
-          </text>
-
-          <text
-            x="820"
-            y="575"
-            fill="#f4f7f5"
-            fontSize="13"
-            fontWeight="800"
-            textAnchor="end"
-            letterSpacing="1"
-          >
-            QUALITY
-          </text>
-          <text
-            x="820"
-            y="592"
-            fill="#9aa49f"
-            fontSize="9.5"
-            textAnchor="end"
-          >
-            Validation &amp; assurance
-          </text>
-        </g>
-
-        {/* =================================================
-            OPERATIONS TERMINAL
-            Connected beneath the mechanical engine.
-        ================================================= */}
-
-        <g>
-          {/* Outer terminal housing */}
-          <rect
-            x="176"
-            y="690"
-            width="548"
-            height="178"
-            rx="9"
-            fill="#050a07"
-            stroke="#68746d"
-            strokeWidth="1.5"
-          />
-
-          <rect
-            x="180"
-            y="694"
-            width="540"
-            height="170"
-            rx="7"
-            fill="none"
-            stroke="#00ff41"
-            strokeOpacity="0.18"
-          />
-
-          {/* Top title bar */}
-          <path d="M176 730H724" stroke="#68736d" strokeOpacity="0.55" />
-
-          <text
-            x="198"
-            y="716"
-            fill="#b9c3be"
-            fontFamily="monospace"
-            fontSize="11"
-            fontWeight="700"
-            letterSpacing="0.8"
-          >
-            SESANAAG SYSTEMS // OPERATIONS CENTER
-          </text>
-
-          <circle cx="680" cy="711" r="4" fill="#00ff41" />
-          <circle cx="697" cy="711" r="4" fill="#d8a43b" />
-          <circle cx="714" cy="711" r="4" fill="#a04a4a" />
-
-          {/* Terminal status */}
-          <text
-            x="198"
-            y="754"
-            fill="#9aa49f"
-            fontFamily="monospace"
-            fontSize="10"
-          >
-            SYSTEM STATUS:
-          </text>
-
-          <text
-            x="335"
-            y="754"
-            fill="#00ff41"
-            fontFamily="monospace"
-            fontSize="10"
-            fontWeight="700"
-          >
-            ONLINE
-          </text>
-
-          <text
-            x="198"
-            y="771"
-            fill="#9aa49f"
-            fontFamily="monospace"
-            fontSize="10"
-          >
-            AI ENGINE:
-          </text>
-
-          <text
-            x="335"
-            y="771"
-            fill="#00ff41"
-            fontFamily="monospace"
-            fontSize="10"
-            fontWeight="700"
-          >
-            ACTIVE
-          </text>
-
-          <text
-            x="198"
-            y="788"
-            fill="#9aa49f"
-            fontFamily="monospace"
-            fontSize="10"
-          >
-            NETWORK:
-          </text>
-
-          <text
-            x="335"
-            y="788"
-            fill="#00ff41"
-            fontFamily="monospace"
-            fontSize="10"
-            fontWeight="700"
-          >
-            STABLE
-          </text>
-
-          {/* Operational modules */}
-          {terminalLines.map(([name, status], i) => (
-            <motion.g
-              key={name}
-              initial={reducedMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{
-                delay: reducedMotion ? 0 : 1.2 + i * 0.65,
-                duration: 0.35,
-              }}
-            >
-              <text
-                x="198"
-                y={814 + i * 13}
-                fill="#8c9791"
-                fontFamily="monospace"
-                fontSize="9"
-              >
-                {name}
-              </text>
-
-              <text
-                x="335"
-                y={814 + i * 13}
-                fill="#637069"
-                fontFamily="monospace"
-                fontSize="9"
-              >
-                ........
-              </text>
-
-              <text
-                x="420"
-                y={814 + i * 13}
-                fill="#00ff41"
-                fontFamily="monospace"
-                fontSize="9"
-                fontWeight="700"
-              >
-                {status}
-              </text>
-            </motion.g>
-          ))}
-
-          {!reducedMotion && (
-            <motion.rect
-              x="685"
-              y="848"
-              width="6"
-              height="10"
-              fill="#00ff41"
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 0.8, repeat: Infinity }}
-            />
           )}
-        </g>
-      </svg>
+        </svg>
+
+        {/* OPERATIONS TERMINAL */}
+        <div className="absolute bottom-[-17.2%] left-[calc(50%-1in)] z-20 w-[88%] -translate-x-1/3 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:w-[76%]">
+
+          {/* Terminal title bar */}
+          <div className="flex items-center justify-between border-b border-[#00ff41]/20 px-3 py-2 sm:px-5 sm:py-3">
+            <div className="min-w-0">
+              <p className="truncate font-mono text-[8px] font-bold tracking-[0.12em] text-[#baffc5] sm:text-[10px] sm:tracking-[0.16em]">
+                SESANAAG SYSTEMS // OPERATIONS CENTER
+              </p>
+              <p className="mt-1 font-mono text-[7px] tracking-[0.2em] text-[#00ff41]/55 sm:text-[8px]">
+                COBRA CONTROL INTERFACE
+              </p>
+            </div>
+
+            <div className="ml-2 flex shrink-0 items-center gap-1.5">
+              {["#ff4545", "#ffd34e", "#00ff41"].map((color, index) => (
+                <motion.span
+                  key={color}
+                  className="h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5"
+                  style={{ backgroundColor: color }}
+                  animate={
+                    reducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: [0.25, 1, 0.25] }
+                  }
+                  transition={{
+                    duration: 1.1,
+                    delay: index * 0.35,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="px-3 py-3 sm:px-5 sm:py-4">
+            {/* Main system status */}
+            <div className="grid grid-cols-3 gap-2 border-b border-[#00ff41]/15 pb-3">
+              {[
+                ["SYSTEM STATUS", "ONLINE"],
+                ["COBRA CORE", "ACTIVE"],
+                ["NETWORK", "STABLE"],
+              ].map(([name, status], index) => (
+                <motion.div
+                  key={name}
+                  initial={reducedMotion ? false : { opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: reducedMotion ? 0 : 0.3 + index * 0.2 }}
+                >
+                  <p className="font-mono text-[6px] tracking-wider text-white/40 sm:text-[8px]">
+                    {name}
+                  </p>
+                  <p className="mt-1 font-mono text-[8px] font-bold tracking-wider text-[#00ff41] sm:text-[10px]">
+                    {status}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Operational module rows */}
+            <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+              {terminalLines.map(([name, status], index) => (
+                <motion.div
+                  key={name}
+                  initial={reducedMotion ? false : { opacity: 0, x: -5 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    delay: reducedMotion ? 0 : 0.8 + index * 0.35,
+                    duration: 0.35,
+                  }}
+                  className="flex min-w-0 items-center justify-between gap-2"
+                >
+                  <span className="truncate font-mono text-[7px] tracking-wider text-white/55 sm:text-[9px]">
+                    {name}
+                  </span>
+                  <span className="shrink-0 font-mono text-[7px] font-bold text-[#00ff41] sm:text-[9px]">
+                    {status}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Terminal prompt and cursor */}
+            <div className="mt-3 flex items-center gap-2 border-t border-[#00ff41]/15 pt-2">
+              <span className="font-mono text-[8px] text-[#00ff41] sm:text-[9px]">
+                ›
+              </span>
+              <motion.span
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: reducedMotion ? 0 : 1.8 }}
+                className="font-mono text-[7px] tracking-wide text-[#baffc5]/75 sm:text-[9px]"
+              >
+                Initializing pipelines
+              </motion.span>
+              {!reducedMotion && (
+                <motion.span
+                  className="h-3 w-1.5 bg-[#00ff41]"
+                  animate={{ opacity: [1, 0, 1] }}
+                  transition={{ duration: 0.75, repeat: Infinity }}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1037,16 +517,7 @@ export default function Hero() {
           />
         </div>
 
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18] mix-blend-screen"
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4"
-        />
+        {/* COBRA video is rendered inside GearEngine at full opacity. */}
 
         <div className="hero-video-overlay pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#030604_0%,rgba(3,6,4,0.96)_25%,rgba(3,6,4,0.68)_60%,rgba(3,6,4,0.52)_100%)]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030604]/80 via-transparent to-[#030604]" />
