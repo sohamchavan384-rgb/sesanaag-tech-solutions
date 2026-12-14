@@ -213,12 +213,12 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
             initial={reducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reducedMotion ? 0 : 0.4 + index * 0.18 }}
-            className={`absolute z-10 ${label.position} rounded-xl border border-[#00ff41]/35 bg-[#020704]/90 px-3 py-2 shadow-[0_0_24px_rgba(0,255,65,0.12)] backdrop-blur-md sm:px-4 sm:py-3`}
+           className={`absolute z-10 ${label.position} rounded-lg border border-[#00ff41]/35 bg-[#020704]/90 px-2 py-1.5 shadow-[0_0_16px_rgba(0,255,65,0.10)] backdrop-blur-md sm:rounded-xl sm:px-4 sm:py-3`}
           >
-            <div className="font-mono text-[8px] font-semibold tracking-[0.2em] text-[#00ff41]/70 sm:text-[9px]">
+            <div className="font-mono text-[6px] font-semibold tracking-[0.15em] text-[#00ff41]/70 sm:text-[9px] sm:tracking-[0.2em]">
               {label.number}
             </div>
-            <div className="mt-1 whitespace-nowrap font-mono text-[9px] font-extrabold tracking-[0.12em] text-white sm:text-xs">
+            <div className="mt-0.5 whitespace-nowrap font-mono text-[7px] font-extrabold tracking-[0.08em] text-white sm:mt-1 sm:text-xs sm:tracking-[0.12em]">
               {label.name}
             </div>
             <div className="mt-1 flex items-center gap-1.5">
@@ -295,7 +295,7 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
         </svg>
 
         {/* OPERATIONS TERMINAL */}
-        <div className="absolute bottom-[-17.2%] left-[calc(50%-1in)] z-20 w-[88%] -translate-x-1/3 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:w-[76%]">
+        <div className="absolute bottom-[-17.2%] left-1/2 z-20 w-[72%] -translate-x-1/2 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:bottom-[-17.2%] sm:left-[calc(50%-1in)] sm:w-[88%] sm:-translate-x-1/3">
 
           {/* Terminal title bar */}
           <div className="flex items-center justify-between border-b border-[#00ff41]/20 px-3 py-2 sm:px-5 sm:py-3">
@@ -715,7 +715,7 @@ export default function Hero() {
 </motion.div>
 
 {/* MOBILE ACTIONS: BELOW THE TERMINAL */}
-<div className="flex w-full flex-col gap-4 pb-6 sm:hidden">
+<div className="mt-12 flex w-full flex-col gap-4 pb-8 sm:hidden">
   <a
     href="#project-inquiry"
     className="group flex w-full items-center justify-center gap-3 rounded-full border border-[#00ff41]/40 bg-[#00ff41]/10 px-6 py-4 text-sm font-bold text-[#9affad] shadow-[0_0_30px_rgba(0,255,65,0.08)] backdrop-blur-xl transition hover:bg-[#00ff41]/20"
