@@ -127,7 +127,7 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
   ];
 
   const labels = [
-    { number: "00", name: "AI ENGINE", position: "left-[48%] top-[-9%]" },
+    { number: "00", name: "AI ENGINE", position: "left-[48%] top-[-3%] sm:top-[-9%]" },
     { number: "01", name: "OUTBOUND", position: "left-[12%] top-[3%]" },
     { number: "02", name: "INTAKE", position: "right-[7%] top-[3%]" },
     { number: "03", name: "TRANSFERS", position: "left-[12%] top-[50%]" },
