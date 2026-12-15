@@ -135,12 +135,12 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
   ];
 
   const gears = [
-    "left-[9%] top-[13%] h-12 w-12",
-    "right-[10%] top-[13%] h-10 w-10",
-    "left-[3%] top-[48%] h-9 w-9",
-    "right-[3%] top-[48%] h-9 w-9",
-    "left-[30%] top-[72%] h-10 w-10",
-    "right-[30%] top-[72%] h-8 w-8",
+  "left-[9%] top-[13%] h-5 w-5 sm:h-12 sm:w-12",
+  "right-[10%] top-[13%] h-4 w-4 sm:h-10 sm:w-10",
+  "left-[3%] top-[48%] h-4 w-4 sm:h-9 sm:w-9",
+  "right-[3%] top-[48%] h-4 w-4 sm:h-9 sm:w-9",
+  "left-[30%] top-[72%] h-4 w-4 sm:h-10 sm:w-10",
+  "right-[30%] top-[72%] h-3 w-3 sm:h-8 sm:w-8",
   ];
 
   return (
@@ -294,7 +294,7 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
         </svg>
 
         {/* OPERATIONS TERMINAL */}
-        <div className="absolute bottom-[-17.2%] left-1/2 z-20 w-[72%] -translate-x-1/2 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:bottom-[-17.2%] sm:left-[calc(50%-1in)] sm:w-[88%] sm:-translate-x-1/3">
+      <div className="absolute bottom-[-23.5%] left-1/2 z-20 w-[72%] -translate-x-1/2 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:bottom-[-17.2%] sm:left-[calc(50%-1in)] sm:w-[88%] sm:-translate-x-1/3">
 
           {/* Terminal title bar */}
           <div className="flex items-center justify-between border-b border-[#00ff41]/20 px-3 py-2 sm:px-5 sm:py-3">
@@ -566,9 +566,9 @@ export default function Hero() {
             <div className="flex shrink-0 items-center gap-2 sm:gap-4">
   {/* Theme toggle stays at the top-right on mobile and desktop */}
   <ThemeToggle />
-  
+
   {/* MOBILE HERO ACTIONS */}
-<div className="mt-24 flex w-full flex-col gap-4 pb-16 sm:mt-12 sm:hidden">
+<div className="mt-40 flex w-full flex-col gap-4 pb-16 sm:mt-12 sm:hidden">
 
   <a
     href="#project-inquiry"
