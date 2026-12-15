@@ -294,7 +294,7 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
         </svg>
 
         {/* OPERATIONS TERMINAL */}
-      <div className="absolute bottom-[-23.5%] left-1/2 z-20 w-[72%] -translate-x-1/2 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:bottom-[-17.2%] sm:left-[calc(50%-1in)] sm:w-[88%] sm:-translate-x-1/3">
+      <div className="absolute bottom-[calc(-23.5%_-_1.5in)] left-1/2 z-20 w-[72%] -translate-x-1/2 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:bottom-[-17.2%] sm:left-[calc(50%-1in)] sm:w-[88%] sm:-translate-x-1/3">
 
           {/* Terminal title bar */}
           <div className="flex items-center justify-between border-b border-[#00ff41]/20 px-3 py-2 sm:px-5 sm:py-3">
@@ -565,28 +565,7 @@ export default function Hero() {
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-4">
   {/* Theme toggle stays at the top-right on mobile and desktop */}
-  <ThemeToggle />
-
-  {/* MOBILE HERO ACTIONS */}
-<div className="mt-40 flex w-full flex-col gap-4 pb-16 sm:mt-12 sm:hidden">
-
-  <a
-    href="#project-inquiry"
-    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#00ff41] px-6 py-4 text-sm font-bold text-black"
-  >
-    Book an Appointment
-    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-  </a>
-
-  <a
-    href="#architecture"
-    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white/75 backdrop-blur-xl transition hover:border-[#00ff41]/40 hover:text-[#9affad]"
-  >
-    About Us
-    <ArrowUpRight className="h-4 w-4" />
-  </a>
-
-</div>
+  <ThemeToggle /> 
 
   {/* Desktop appointment button */}
   <a
@@ -735,7 +714,7 @@ export default function Hero() {
 </motion.div>
 
 {/* MOBILE ACTIONS: BELOW THE TERMINAL */}
-<div className="mt-12 flex w-full flex-col gap-4 pb-8 sm:hidden">
+<div className="mt-[14rem] flex w-full flex-col gap-4 pb-12 sm:mt-12 sm:hidden">
   <a
     href="#project-inquiry"
     className="group flex w-full items-center justify-center gap-3 rounded-full border border-[#00ff41]/40 bg-[#00ff41]/10 px-6 py-4 text-sm font-bold text-[#9affad] shadow-[0_0_30px_rgba(0,255,65,0.08)] backdrop-blur-xl transition hover:bg-[#00ff41]/20"
