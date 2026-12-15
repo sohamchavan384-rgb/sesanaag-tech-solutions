@@ -294,7 +294,7 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
         </svg>
 
         {/* OPERATIONS TERMINAL */}
-      <div className="absolute bottom-[calc(-23.5%_-_1.5in)] left-1/2 z-20 w-[72%] -translate-x-1/2 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:bottom-[-17.2%] sm:left-[calc(50%-1in)] sm:w-[88%] sm:-translate-x-1/3">
+      <div className="absolute bottom-[calc(-23.5%_-_1.2in)] left-1/2 z-20 w-[72%] -translate-x-1/2 overflow-hidden rounded-xl border border-[#00ff41]/45 bg-[#020704]/95 shadow-[0_0_45px_rgba(0,255,65,0.16)] backdrop-blur-xl sm:bottom-[-17.2%] sm:left-[calc(50%-1in)] sm:w-[88%] sm:-translate-x-1/3">
 
           {/* Terminal title bar */}
           <div className="flex items-center justify-between border-b border-[#00ff41]/20 px-3 py-2 sm:px-5 sm:py-3">
