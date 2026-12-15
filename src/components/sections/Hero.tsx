@@ -127,7 +127,7 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
   ];
 
   const labels = [
-    { number: "01", name: "AI ENGINE", position: "left-[48%] top-[-9%]" },
+    { number: "00", name: "AI ENGINE", position: "left-[48%] top-[-9%]" },
     { number: "01", name: "OUTBOUND", position: "left-[12%] top-[3%]" },
     { number: "02", name: "INTAKE", position: "right-[7%] top-[3%]" },
     { number: "03", name: "TRANSFERS", position: "left-[12%] top-[50%]" },
@@ -213,17 +213,16 @@ function GearEngine({ reducedMotion }: { reducedMotion: boolean }) {
             initial={reducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reducedMotion ? 0 : 0.4 + index * 0.18 }}
-           className={`absolute z-10 ${label.position} rounded-lg border border-[#00ff41]/35 bg-[#020704]/90 px-2 py-1.5 shadow-[0_0_16px_rgba(0,255,65,0.10)] backdrop-blur-md sm:rounded-xl sm:px-4 sm:py-3`}
+           className={`absolute z-10 ${label.position} rounded-md border border-[#00ff41]/35 bg-[#020704]/90 px-1.5 py-1 shadow-[0_0_10px_rgba(0,255,65,0.08)] backdrop-blur-md sm:rounded-xl sm:px-4 sm:py-3`}
           >
-            <div className="font-mono text-[6px] font-semibold tracking-[0.15em] text-[#00ff41]/70 sm:text-[9px] sm:tracking-[0.2em]">
-              {label.number}
+            <div className="font-mono text-[5px] font-semibold tracking-wider text-[#00ff41]/70 sm:text-[9px] sm:tracking-[0.2em]">
             </div>
-            <div className="mt-0.5 whitespace-nowrap font-mono text-[7px] font-extrabold tracking-[0.08em] text-white sm:mt-1 sm:text-xs sm:tracking-[0.12em]">
+            <div className="mt-0.5 whitespace-nowrap font-mono text-[6px] font-extrabold tracking-[0.04em] text-white sm:mt-1 sm:text-xs sm:tracking-[0.12em]">
               {label.name}
             </div>
-            <div className="mt-1 flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00ff41] shadow-[0_0_8px_#00ff41]" />
-              <span className="font-mono text-[7px] tracking-widest text-[#9affad]/70">
+            <div className="mt-0.5 flex items-center gap-1 sm:mt-1 sm:gap-1.5">
+              <span className="h-1 w-1 rounded-full bg-[#00ff41] shadow-[0_0_5px_#00ff41] sm:h-1.5 sm:w-1.5" />
+              <span className="font-mono text-[5px] tracking-wider text-[#9affad]/70 sm:text-[7px] sm:tracking-widest">
                 ACTIVE
               </span>
             </div>
@@ -567,6 +566,27 @@ export default function Hero() {
             <div className="flex shrink-0 items-center gap-2 sm:gap-4">
   {/* Theme toggle stays at the top-right on mobile and desktop */}
   <ThemeToggle />
+  
+  {/* MOBILE HERO ACTIONS */}
+<div className="mt-24 flex w-full flex-col gap-4 pb-16 sm:mt-12 sm:hidden">
+
+  <a
+    href="#project-inquiry"
+    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#00ff41] px-6 py-4 text-sm font-bold text-black"
+  >
+    Book an Appointment
+    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+  </a>
+
+  <a
+    href="#architecture"
+    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white/75 backdrop-blur-xl transition hover:border-[#00ff41]/40 hover:text-[#9affad]"
+  >
+    About Us
+    <ArrowUpRight className="h-4 w-4" />
+  </a>
+
+</div>
 
   {/* Desktop appointment button */}
   <a
